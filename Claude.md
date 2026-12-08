@@ -242,6 +242,25 @@ Store:
 
 in this location.
 
+## Server Name in Output (Scope-Based)
+
+Server-name attribution goes in the **file name** or in a **column**, never both,
+depending on how many servers the script touches:
+
+* **Single-server scope** (runs locally, or acts on exactly one target server):
+  include the server name in the output file name.
+  Example: `ShareUsage_Summary_<ServerName>_<timestamp>.csv`.
+  The file name identifies the source; no server column is required.
+
+* **Multi-server scope** (aggregates or fans out across more than one server):
+  do **not** put a server name in the file name (one name cannot represent many).
+  Instead, include a `ServerName` column so every row is attributed to its
+  originating server.
+
+Use `$env:COMPUTERNAME` for the local server name. When per-server data is later
+pooled into a combined report, carry the originating server name through as a
+`ServerName` column so attribution survives the aggregation.
+
 ---
 
 # Timestamp Standards
@@ -274,6 +293,19 @@ Scripts should log:
 * Summary statistics
 
 Logging should be clear, consistent, and useful for troubleshooting.
+
+## Persistent Log File (Append) and Naming
+
+* Log to a **single persistent log file that is appended to on every run** — never
+  create one log file per run, snapshot, or scheduled execution.
+* Apply the same scope-based server-name rule as output files
+  (see "Server Name in Output"):
+  * **Single-server scope:** include the server name in the log file name and keep
+    appending to it, e.g. `Manage-ShareUsage_<ServerName>.log`. Running the same
+    script on several servers to a shared path then yields one appending log per
+    server (`..._SRV01.log`, `..._SRV02.log`).
+  * **Multi-server scope:** omit the server name from the log file name and record
+    the originating server in the log content instead.
 
 ---
 

@@ -29,9 +29,7 @@ REM    Manage-ShareLegacy.cmd COLLECT C:\temp\ShareUsageLogs
 REM    Manage-ShareLegacy.cmd DETAILS "G:\Group_Windt132k\Shared\REIT Team\Rompsen"
 REM
 REM  SCHEDULE (COLLECT, hourly):
-REM    schtasks /create /tn "ShareAccessSnapshot" ^
-REM      /tr "\"C:\Scripts\Manage-ShareLegacy.cmd\" COLLECT" ^
-REM      /sc hourly /ru SYSTEM /rl HIGHEST
+REM  schtasks /create /tn "ShareUsage-Collect" /tr "\"C:\temp\Manage-ShareLegacy.cmd\" COLLECT \"C:\temp\ShareUsageLogs\"" /sc hourly /ru SYSTEM /rl HIGHEST /f
 REM
 REM  OUTPUT SCHEMA (COLLECT master CSV):
 REM    "SnapshotTime","Hostname","ID","AccessedBy","Type","Locks","OpenMode","OpenFile"
